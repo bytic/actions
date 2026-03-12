@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bytic\Actions\Behaviours\Entities;
 
 use Nip\Records\AbstractModels\Record;

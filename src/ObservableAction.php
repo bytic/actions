@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bytic\Actions;
 
 use Bytic\Actions\Observers\Subject\Observable;

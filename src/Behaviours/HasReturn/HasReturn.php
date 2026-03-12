@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bytic\Actions\Behaviours\HasReturn;
 
 trait HasReturn

@@ -1,7 +1,8 @@
 <?php
 
-namespace Bytic\Actions\Behaviours\Entities;
+declare(strict_types=1);
 
+namespace Bytic\Actions\Behaviours\Entities;
 
 use Bytic\Actions\Behaviours\HasReturn\HasDefaultReturn;
 
