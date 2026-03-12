@@ -37,6 +37,39 @@ trait FindRecord
     }
 
     /**
+     * @param mixed $condition Boolean value or zero-argument callable that returns a truthy value.
+     * @param array $data
+     * @return $this
+     */
+    public function orCreateIf(mixed $condition, array $data = []): self
+    {
+        if (!$this->shouldOrCreate($condition)) {
+            return $this;
+        }
+
+        return $this->orCreate($data);
+    }
+
+    protected function shouldOrCreate(mixed $condition): bool
+    {
+        if (is_callable($condition)) {
+            $condition = $this->evaluateOrCreateCondition($condition);
+        }
+
+        return (bool) $condition;
+    }
+
+    protected function evaluateOrCreateCondition(callable $condition): mixed
+    {
+        $reflection = new \ReflectionFunction(\Closure::fromCallable($condition));
+        if ($reflection->getNumberOfRequiredParameters() > 0) {
+            throw new \InvalidArgumentException('orCreateIf callable condition must not require arguments.');
+        }
+
+        return $condition();
+    }
+
+    /**
      * @param array $data
      * @return $this
      */
